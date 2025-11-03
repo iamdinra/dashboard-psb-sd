@@ -1,60 +1,52 @@
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Monitoring Penerimaan Siswa Baru</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-      }
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <style>
-      @media print {
-        .modal-overlay-print-hide, .modal-footer-print-hide {
-          display: none !important;
-        }
-        .modal-dialog-print-show {
-          position: absolute !important;
-          top: 0 !important;
-          left: 0 !important;
-          width: 100% !important;
-          max-width: 100% !important;
-          height: auto !important;
-          max-height: none !important;
-          box-shadow: none !important;
-          margin: 0 !important;
-          padding: 1rem !important;
-          border: none !important;
-        }
-        .modal-dialog-print-show .overflow-y-auto {
-            overflow: visible !important;
-        }
-        /* Ensure dark mode prints with background colors */
-        html.dark {
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form PSB SD Lazuardi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-  <body class="bg-slate-100 dark:bg-slate-900">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+<body class="bg-blue-50 flex justify-center items-center h-screen">
+  <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md">
+    <h1 class="text-xl font-bold text-center mb-4 text-blue-700">📋 Form Pendaftaran Siswa Baru</h1>
+
+    <form id="psbForm" class="space-y-4">
+      <input name="nama_siswa" placeholder="Nama Siswa" required class="w-full border p-2 rounded" />
+      <select name="internal_eksternal" class="w-full border p-2 rounded">
+        <option value="">Pilih Status</option>
+        <option value="Internal">Internal</option>
+        <option value="Eksternal">Eksternal</option>
+      </select>
+      <input name="keterangan" placeholder="Keterangan" class="w-full border p-2 rounded" />
+      <label class="block text-gray-600 text-sm">Tanggal Pembelian Formulir</label>
+      <input type="date" name="tanggal_pembelian_formulir" class="w-full border p-2 rounded" />
+      <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Kirim Data</button>
+    </form>
+
+    <p id="status" class="mt-4 text-center text-sm text-gray-600"></p>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/a/macros/lazuardi.sch.id/s/AKfycbwKXizprqbuxiyef6C_u9YuOz7NcVdCJ4yNrIVfbSc9zg5UF2iZgBMnmwikLv9h9h57/exec"; // Ganti dengan URL milikmu
+
+    document.getElementById("psbForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+        .then(res => res.text())
+        .then(() => {
+          document.getElementById("status").innerText = "✅ Data berhasil disimpan!";
+          e.target.reset();
+        })
+        .catch(err => {
+          document.getElementById("status").innerText = "❌ Error: " + err.message;
+        });
+    });
+  </script>
+</body>
 </html>
